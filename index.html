@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SongQueue - Simpel Spotify Style</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- FORM REQUEST (SISI PENGUNJUNG) -->
+        <div class="card bg-grey">
+            <h2>🎵 Request Lagu Kafe</h2>
+            <p class="subtitle">Satu nomor meja hanya bisa mengantre 1 lagu aktif di antrean utama.</p>
+            
+            <form id="requestForm">
+                <div class="form-group">
+                    <label>Nomor Meja</label>
+                    <input type="number" id="noMeja" min="1" max="30" required placeholder="Contoh: 07">
+                </div>
+                <div class="form-group">
+                    <label>Pilih Lagu</label>
+                    <select id="pilihanLagu" required>
+                        <option value="" disabled selected>-- Pilih Lagu --</option>
+                        <option value="acoustic">Acoustic Chill (Santai)</option>
+                        <option value="ukulele">Ukulele Groove (Ceria)</option>
+                        <option value="jazz">Jazzy Vibes (Elegan)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-spotify">Kirim Request</button>
+            </form>
+            <div id="formMessage" class="status-msg"></div>
+        </div>
+
+        <!-- OPERATOR PANEL & VISUALISASI DATA (SISI BAND/KAFE) -->
+        <div class="card bg-grey">
+            <h2>💻 Monitor Operator (Circular Queue)</h2>
+            <p id="queuePtr" class="pointer-text">Front: -1 | Rear: -1</p>
+
+            <!-- Grid Representasi Memori Array Tetap -->
+            <div id="queueGrid" class="queue-grid"></div>
+
+            <!-- Player Kontrol -->
+            <div class="player-box">
+                <div class="track-info">
+                    <span class="badge-live">NOW PLAYING</span>
+                    <h3 id="currentTitle">Tidak ada lagu yang diputar</h3>
+                    <p id="currentMeja">Silakan panggil antrean</p>
+                </div>
+                <button id="btnNext" class="btn-next" disabled>▶ Mainkan Lagu Berikutnya</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element Hidden (Beneran Bunyi Tanpa Widget Tambahan) -->
+    <audio id="audioElement"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
